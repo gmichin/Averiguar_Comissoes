@@ -113,7 +113,7 @@ def criar_regras_comissao_fixa():
                 'grupos': [
                     'REDE AKKI', 'VAREJO ANDORINHA', 'VAREJO BERGAMINI', 'REDE DA PRACA', 
                     'REDE REIMBERG', 'REDE SEMAR', 'REDE TRIMAIS', 'REDE DOVALE',
-                    'VAREJO OURINHOS', 'REDE RICOY', 'REDE ULTIMA PARADA'
+                    'VAREJO OURINHOS', 'REDE RICOY', 'REDE ULTIMA PARADA', "REDE PEDREIRA"
                 ],
                 'razoes': [
                     'COMERCIO DE CARNES E ROTISSERIE DUTRA LT',
@@ -219,7 +219,7 @@ def criar_regras_comissao_fixa():
                         'KITS FEIJOADA', 'MIUDOS BOVINOS', 'SUINOS', 'TEMPERADOS'
                     ]
                 },
-                0.01: {
+                0.02: {
                     'todos_exceto': [
                         'CONGELADOS', 'CORTES BOVINOS', 'CORTES DE FRANGO', 'EMBUTIDOS', 
                         'EMBUTIDOS AURORA', 'EMBUTIDOS NOBRE', 'EMBUTIDOS PERDIGAO', 
@@ -304,7 +304,7 @@ def aplicar_regras_comissao_fixa(row, regras):
         codproduto_norm = None
     
     # Verificação unificada
-    if codproduto_norm in [2000, 4084, 947]:
+    if codproduto_norm in [2000, 4084, 947, "947"]:
         return _ajustar_para_devolucao(0.01, is_devolucao)
     
     if vendedor == "PROPRIO":
@@ -349,15 +349,15 @@ def aplicar_regras_comissao_fixa(row, regras):
                 return _ajustar_para_devolucao(0.01, is_devolucao)
 
     if grupo == 'REDE BENGALA':
-            grupos_1_percent = [
+            grupos_2_percent = [
                 'CONGELADOS', 'CORTES BOVINOS', 'CORTES DE FRANGO','EMPANADOS', 
                 'KITS FEIJOADA', 'MIUDOS BOVINOS', 'SUINOS', 'TEMPERADOS'
             ]
             
-            if grupo_produto in grupos_1_percent:
+            if grupo_produto in grupos_2_percent:
                 return _ajustar_para_devolucao(0.00, is_devolucao)
             else:
-                return _ajustar_para_devolucao(0.01, is_devolucao)
+                return _ajustar_para_devolucao(0.02, is_devolucao)
 
     if grupo == 'VAREJO CALVO':
         if grupo_produto in ['MIUDOS BOVINOS', 'CORTES DE FRANGO', 'SUINOS']:
@@ -624,7 +624,7 @@ def padronizar_colunas(df, tipo='comissao'):
     return df[ordem_colunas_sem_duplicatas]
 
 def processar_planilhas():
-    caminho_origem = r"C:\Users\win11\Downloads\261111_MRG.xlsx"
+    caminho_origem = r"C:\Users\win11\Downloads\261126_MRG.xlsx"
     caminho_downloads = os.path.join(os.path.expanduser('~'), 'Downloads', 'Averiguar_Comissoes (MARGEM).xlsx')
     
     try:
