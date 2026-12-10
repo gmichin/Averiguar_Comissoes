@@ -130,10 +130,11 @@ def criar_regras_comissao_fixa():
                     'URCA COMERCIO DE BEBIDAS E ALIMENTOS LTD',
                     'PUBLIC COM. ATACADISTA E VAREJISTA DE AL',
                     'PUBLIC COM. ATACADISTA E VAREJISTA - PED',
+                    'LATICINIO SOBERANO LTDA VILA ALPINA',
                 ]
             },
             0.03: {
-                'grupos': ['VAREJO CALVO', 'REDE CHAMA', 'REDE ESTRELA AZUL', 'REDE TENDA', 'REDE HIGAS']
+                'grupos': ['VAREJO CALVO', 'REDE CHAMA', 'REDE TENDA', 'REDE HIGAS']
             },
             0.01: { 
                 'razoes': ['SHOPPING FARTURA VALINHOS COMERCIO LTDA']
@@ -163,10 +164,6 @@ def criar_regras_comissao_fixa():
                     'grupos_produto': ['MIUDOS BOVINOS', 'SUINOS', 'SALGADOS SUINOS A GRANEL'],
                     'codigos': [700]    
                 },
-
-                0.03: {
-                    'grupos_produto': ['TORRESMO'],
-                }             
             },
             'REDE PLUS': {
                 0.03: {
@@ -239,6 +236,15 @@ def criar_regras_comissao_fixa():
                         826, 811, 824, 703, 1241, 1151, 832, 704, 1495, 1496, 1497, 1498, 1499, 1500
                     ]
                 }
+            },
+            'REDE ESTRELA AZUL': {
+                0.03: {
+                    'grupos_produto': ['TORRESMO', 'SALGADOS SUINOS A GRANEL', 'SALGADOS SUINOS EMBALADOS'],
+                },
+                0.01: {
+                    'codigos': [1149, 4072, 981, 869, 880, 1339, 1230, 782, 936, 
+                                810, 826, 811, 824, 703, 832, 816, 1189, 1162],
+                }
             }
         },
         'razoes_especificas': {
@@ -304,7 +310,7 @@ def aplicar_regras_comissao_fixa(row, regras):
         codproduto_norm = None
     
     # Verificação unificada
-    if codproduto_norm in [2000, 4084, 947, "947"]:
+    if grupo != 'REDE BENGALA' and codproduto_norm in [2000, 4084, 947, "947"]:
         return _ajustar_para_devolucao(0.01, is_devolucao)
     
     if vendedor == "PROPRIO":
@@ -407,6 +413,16 @@ def aplicar_regras_comissao_fixa(row, regras):
         
         if codproduto == 812:
             return _ajustar_para_devolucao(0.03, is_devolucao)
+
+            
+
+    if 'REDE ESTRELA AZUL' in grupo:
+        if codproduto in [1149, 4072, 981, 869, 880, 1339, 1230, 
+                          782, 936, 810, 826, 811, 824, 703, 832, 816, 1189, 1162]:
+            return _ajustar_para_devolucao(0.01, is_devolucao)
+        
+        if grupo_produto in ['TORRESMO', 'SALGADOS SUINOS A GRANEL', 'SALGADOS SUINOS EMBALADOS']:
+                    return _ajustar_para_devolucao(0.03, is_devolucao)
     
     if grupo in regras['grupos_especificos']:
         regras_grupo = regras['grupos_especificos'][grupo]
@@ -624,7 +640,7 @@ def padronizar_colunas(df, tipo='comissao'):
     return df[ordem_colunas_sem_duplicatas]
 
 def processar_planilhas():
-    caminho_origem = r"C:\Users\win11\Downloads\261126_MRG.xlsx"
+    caminho_origem = r"C:\Users\win11\Downloads\261209_MRG.xlsx"
     caminho_downloads = os.path.join(os.path.expanduser('~'), 'Downloads', 'Averiguar_Comissoes (MARGEM).xlsx')
     
     try:
