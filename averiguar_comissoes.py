@@ -113,7 +113,8 @@ def criar_regras_comissao_fixa():
                 'grupos': [
                     'REDE AKKI', 'VAREJO ANDORINHA', 'VAREJO BERGAMINI', 'REDE DA PRACA', 
                     'REDE REIMBERG', 'REDE SEMAR', 'REDE TRIMAIS', 'REDE DOVALE',
-                    'VAREJO OURINHOS', 'REDE RICOY', 'REDE ULTIMA PARADA', "REDE PEDREIRA"
+                    'VAREJO OURINHOS', 'REDE RICOY', 'REDE ULTIMA PARADA', "REDE PEDREIRA",
+                    'REDE PUBLIC'
                 ],
                 'razoes': [
                     'COMERCIO DE CARNES E ROTISSERIE DUTRA LT',
@@ -127,10 +128,10 @@ def criar_regras_comissao_fixa():
                     "MERCADINHO LESSA LTDA",
                     "JSV SUPERMERCADOS EIRELI- LOJA 3"
                     'MUINO CIA LTDA',
+                    'LATICINIO SOBERANO LTDA VILA ALPINA',
                     'URCA COMERCIO DE BEBIDAS E ALIMENTOS LTD',
                     'PUBLIC COM. ATACADISTA E VAREJISTA DE AL',
                     'PUBLIC COM. ATACADISTA E VAREJISTA - PED',
-                    'LATICINIO SOBERANO LTDA VILA ALPINA',
                 ]
             },
             0.03: {
@@ -310,7 +311,7 @@ def aplicar_regras_comissao_fixa(row, regras):
         codproduto_norm = None
     
     # Verificação unificada
-    if grupo != 'REDE BENGALA' and codproduto_norm in [2000, 4084, 947, "947"]:
+    if grupo != 'REDE BENGALA' and razao != 'LATICINIO SOBERANO LTDA VILA ALPINA' and codproduto_norm in [2000, 4084, 947, "947"]:
         return _ajustar_para_devolucao(0.01, is_devolucao)
     
     if vendedor == "PROPRIO":
@@ -374,7 +375,7 @@ def aplicar_regras_comissao_fixa(row, regras):
     if 'REDE CENCOSUD' in grupo:
         if 'SALAME UAI' in grupo_produto:
             return _ajustar_para_devolucao(0.01, is_devolucao)
-        return _ajustar_para_devolucao(0.05, is_devolucao)
+        return _ajustar_para_devolucao(0.03, is_devolucao)
     
     if grupo == 'REDE ROSSI':
         if codproduto in [937, 1698, 1701, 1587, 1700, 1586, 1699, 943, 1735, 1624, 1134]:
@@ -640,7 +641,7 @@ def padronizar_colunas(df, tipo='comissao'):
     return df[ordem_colunas_sem_duplicatas]
 
 def processar_planilhas():
-    caminho_origem = r"C:\Users\win11\Downloads\261209_MRG.xlsx"
+    caminho_origem = r"C:\Users\win11\Downloads\261229_MRG.xlsx"
     caminho_downloads = os.path.join(os.path.expanduser('~'), 'Downloads', 'Averiguar_Comissoes (MARGEM).xlsx')
     
     try:
